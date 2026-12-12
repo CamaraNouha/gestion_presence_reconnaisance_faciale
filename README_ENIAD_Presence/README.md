@@ -4,6 +4,14 @@ Application mobile intelligente qui automatise la prise de présence des étudia
 
 > Projet de Fin d'Année (PFA) — Cycle ingénieur, filière Intelligence Artificielle — 2025/2026
 
+<p align="center">
+  <img src="docs/screenshots/01_connexion.png" width="200" alt="Écran de connexion">
+  &nbsp;
+  <img src="docs/screenshots/13_pointage.png" width="200" alt="Pointage par reconnaissance faciale">
+  &nbsp;
+  <img src="docs/screenshots/10_suivi_temps_reel.png" width="200" alt="Suivi des présences en temps réel">
+</p>
+
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white)
@@ -20,6 +28,7 @@ Application mobile intelligente qui automatise la prise de présence des étudia
 - [Problématique](#problématique)
 - [Fonctionnalités](#fonctionnalités)
 - [Architecture](#architecture)
+- [Conception UML](#conception-uml)
 - [Processus de pointage](#processus-de-pointage)
 - [Stack technique](#stack-technique)
 - [Résultats des tests](#résultats-des-tests)
@@ -82,6 +91,26 @@ flowchart LR
 | `db` | PostgreSQL 16 avec l'extension pgvector (stockage des empreintes faciales) |
 | `redis` | Courtier de messages entre l'API et le worker |
 | `worker` | Tâches en arrière-plan, comme le marquage automatique des absences |
+
+<details>
+<summary>Schéma d'architecture détaillé</summary>
+<br>
+<p align="center"><img src="docs/diagrams/architecture.png" width="600" alt="Architecture du système"></p>
+</details>
+
+## Conception UML
+
+<details>
+<summary>Diagramme de cas d'utilisation</summary>
+<br>
+<p align="center"><img src="docs/diagrams/cas_utilisation.png" width="700" alt="Diagramme de cas d'utilisation"></p>
+</details>
+
+<details>
+<summary>Diagramme de classes</summary>
+<br>
+<p align="center"><img src="docs/diagrams/diagramme_classes.png" width="700" alt="Diagramme de classes"></p>
+</details>
 
 ## Processus de pointage
 
@@ -178,6 +207,7 @@ Pensez à configurer l'adresse de l'API dans l'application, ainsi que le fichier
 gestion_presence_reconnaisance_faciale/
 ├── .github/workflows/   # Intégration continue (GitHub Actions)
 ├── backend/             # API FastAPI, reconnaissance faciale, tâches Celery
+├── docs/                # Diagrammes et captures d'écran du README
 ├── frontend/            # Application mobile Flutter
 ├── docker-compose.yml   # Orchestration des 4 services
 └── README.md
@@ -185,12 +215,48 @@ gestion_presence_reconnaisance_faciale/
 
 ## Captures d'écran
 
-<!-- Ajoute tes captures dans un dossier docs/screenshots/ puis décommente les lignes ci-dessous -->
-<!--
-| Connexion | Pointage étudiant | Suivi en temps réel |
-|---|---|---|
-| ![Connexion](docs/screenshots/login.png) | ![Pointage](docs/screenshots/pointage.png) | ![Suivi](docs/screenshots/suivi.png) |
--->
+### Administrateur
+
+| Connexion | Tableau de bord | Gestion des utilisateurs | Import en masse |
+|---|---|---|---|
+| <img src="docs/screenshots/01_connexion.png" width="180" alt="Connexion"> | <img src="docs/screenshots/03_admin_tableau_de_bord.png" width="180" alt="Tableau de bord"> | <img src="docs/screenshots/04_gestion_utilisateurs.png" width="180" alt="Gestion des utilisateurs"> | <img src="docs/screenshots/05_import_etudiants.png" width="180" alt="Import en masse"> |
+
+| Gestion des modules | Nouveau module |
+|---|---|
+| <img src="docs/screenshots/06_gestion_modules.png" width="180" alt="Gestion des modules"> | <img src="docs/screenshots/07_nouveau_module.png" width="180" alt="Nouveau module"> |
+
+### Professeur
+
+| Tableau de bord | Session en cours | Suivi en temps réel | Historique des sessions |
+|---|---|---|---|
+| <img src="docs/screenshots/08_prof_tableau_de_bord.png" width="180" alt="Tableau de bord"> | <img src="docs/screenshots/09_session_en_cours.png" width="180" alt="Session en cours"> | <img src="docs/screenshots/10_suivi_temps_reel.png" width="180" alt="Suivi en temps réel"> | <img src="docs/screenshots/11_historique_sessions.png" width="180" alt="Historique des sessions"> |
+
+| Export Excel / CSV |
+|---|
+| <img src="docs/screenshots/16_export.png" width="180" alt="Export Excel / CSV"> |
+
+### Étudiant
+
+| Ajout de la photo | Tableau de bord | Pointage | Historique |
+|---|---|---|---|
+| <img src="docs/screenshots/02_ajout_photo.png" width="180" alt="Ajout de la photo"> | <img src="docs/screenshots/12_etudiant_tableau_de_bord.png" width="180" alt="Tableau de bord"> | <img src="docs/screenshots/13_pointage.png" width="180" alt="Pointage"> | <img src="docs/screenshots/14_historique_etudiant.png" width="180" alt="Historique"> |
+
+| Notifications push |
+|---|
+| <img src="docs/screenshots/15_notifications.png" width="180" alt="Notifications push"> |
+
+### Documentation de l'API (Swagger UI)
+
+<details>
+<summary>Voir les endpoints</summary>
+<br>
+
+![Authentification](docs/screenshots/swagger_authentification.png)
+![Administration](docs/screenshots/swagger_administration.png)
+![Sessions](docs/screenshots/swagger_sessions.png)
+![Utilisateurs](docs/screenshots/swagger_utilisateurs.png)
+![Pointage et export](docs/screenshots/swagger_pointage_export.png)
+</details>
 
 ## Limites et perspectives
 
