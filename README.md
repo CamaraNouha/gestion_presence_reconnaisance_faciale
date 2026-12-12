@@ -269,10 +269,9 @@ gestion_presence_reconnaisance_faciale/
 - Tester des modèles de reconnaissance plus robustes, exécutés sur GPU ou dans le cloud.
 - Déployer l'application sur iOS et l'étendre à d'autres établissements.
 
-## Auteurs
+## Auteur
 
 - **Nouha Camara** — [GitHub](https://github.com/CamaraNouha) · [LinkedIn](https://www.linkedin.com/in/nouha-camara-1aa150285/)
-- **Abdoulaye Djilla**
 
 Encadrant : **Pr. Mostafa Allaoui** — ENIAD Berkane, Université Mohammed Premier
 
